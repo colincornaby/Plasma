@@ -277,6 +277,7 @@ public:
     enum {
         kDevTypeUnknown     = 0,
         kDevTypeDirect3D,
+        kDevTypeDirect3D12,
         kDevTypeOpenGL,
         kDevTypeMetal2,
         kDevTypeMetal3,

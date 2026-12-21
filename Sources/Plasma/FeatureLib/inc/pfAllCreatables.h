@@ -54,6 +54,10 @@ You can contact Cyan Worlds, Inc. by email legal@cyan.com
     #include "pfDXPipeline/pfDXPipelineCreatable.h"
 #endif
 
+#ifdef PLASMA_PIPELINE_DX12
+    #include "pfDX12Pipeline/pfDX12PipelineCreatable.h"
+#endif
+
 #include "pfGameGUIMgr/pfGameGUIMgrCreatable.h"
 #include "pfGameMgr/pfGameMgrCreatable.h"
 

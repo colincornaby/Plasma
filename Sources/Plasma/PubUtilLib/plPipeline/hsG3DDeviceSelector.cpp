@@ -347,6 +347,7 @@ bool hsG3DDeviceSelector::GetRequested(hsG3DDeviceModeRecord *dmr, uint32_t devT
 
     hsG3DDeviceRecord* iTnL = nullptr;
     hsG3DDeviceRecord* iD3D = nullptr;
+    hsG3DDeviceRecord* iD3D12 = nullptr;
     hsG3DDeviceRecord* iMetal2 = nullptr;
     hsG3DDeviceRecord* iMetal3 = nullptr;
     hsG3DDeviceRecord* iOpenGL = nullptr;
@@ -373,6 +374,11 @@ bool hsG3DDeviceSelector::GetRequested(hsG3DDeviceModeRecord *dmr, uint32_t devT
             }
             break;
 
+        case kDevTypeDirect3D12:
+            if (iD3D12 == nullptr || force)
+                iD3D12 = &record;
+            break;
+
         case kDevTypeOpenGL:
             if (iOpenGL == nullptr || force)
                 iOpenGL = &record;
@@ -390,8 +396,10 @@ bool hsG3DDeviceSelector::GetRequested(hsG3DDeviceModeRecord *dmr, uint32_t devT
         }
     }
 
-    // Pick a default device (Priority D3D T&L, D3D HAL, Metal, OpenGL)
-    if (iTnL != nullptr)
+    // Pick a default device (Priority D3D12,D3D T&L, D3D HAL, Metal, OpenGL)
+    if (iD3D12 != nullptr)
+        device = iD3D12;
+    else if (iTnL != nullptr)
         device = iTnL;
     else if (iD3D != nullptr)
         device = iD3D;
